@@ -1,5 +1,5 @@
 
-public class AnimaRescueCenter02 {
+public class AnimalRescueCenter02 {
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -85,8 +85,25 @@ class RescueCenter{
 		
 	}
 	
-	public
+	public void displayAnimalResults() {
+		
+	}
 	
+	public double calculateTotalWeeklyFood() {
+		
+	}
+	
+	public double calculateTotalAverageDailyFood() {
+		
+	}
+	
+	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
+		
+	}
+	
+	public void writeAnimalsToFile(String fileName){
+		
+	}
 	
 }
 
