@@ -17,6 +17,9 @@ public class Project02AnimalRescue
 		// ===== TEST 1 =====
 		String fileName = "rescue1.txt";
 		try
+		{
+			RescueCenter rescue = new RescueCenter("Happy Tails Rescue", 5);
+			System.out.println("\nReading file: " + fileName);
 			rescueSetUp(fileName, rescue);
 			runAnalysis(rescue);
 			System.out.println("\nEnding Analysis for: " + rescue.getRescueName());
@@ -101,6 +104,7 @@ public class Project02AnimalRescue
 //================= ANIMAL CLASS =================
 //After independently implementing and testing the Animal class,
 //add your completed Animal class below.
+
 
 //================= RESCUE CENTER CLASS =================
 //After independently implementing and testing each RescueCenter

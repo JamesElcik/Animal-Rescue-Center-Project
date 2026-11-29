@@ -16,35 +16,23 @@ public class AnimalRescueCenter02 {
 		
 		displayProgramSummary();
 		
-		Animal animal1 = new Animal("Jamie", "Dog", 50, 4);
-		Animal animal2 = new Animal("Carl", "Cat", 15, 2);
-		
-		animal1.displayAnimalAnalysis();
-		animal2.displayAnimalAnalysis();
-		
-		RescueCenter center1 = new RescueCenter("Good Animals", 2);
-		
-		center1.addAnimal(animal1);
-		center1.addAnimal(animal2);
-		center1.addAnimal(animal2);
-		System.out.println("Rescue Name: "+center1.getRescueName() + "Animal Count: " + center1.getAnimalCount());
-		System.out.println("Total Weekly Food: " +center1.calculateTotalWeeklyFood());
-		
+		//Center 1
+		RescueCenter center1 = new RescueCenter("Good Animals", 3);
+		rescueSetUp("rescue1.txt", center1);
 		center1.displayAnimalResults();
 		
-		System.out.println("Average Daily Food: " + center1.calculateAverageDailyFood());
-		
-		center1.displayAnimalsAtOrAboveAverageDailyFood(center1.calculateAverageDailyFood());
-		
-		center1.writeAnimalsToFile("animaltestfile.txt");
-		
-		RescueCenter center2 = new RescueCenter("Amazing Animals", 3);
-		
-		rescueSetUp("rescuetest.txt", center2);
-		
+		//Center 2
+		RescueCenter center2 = new RescueCenter("Amazing Animals", 4);
+		rescueSetUp("rescue2.txt", center2);
 		center2.displayAnimalResults();
 		
 	}
+	
+	/**
+	 * Reads from a file and assigns data to a rescue center
+	 * @param filename The name of the file
+	 * @param rescue The rescue center
+	 */
 	public static void rescueSetUp(String filename, RescueCenter rescue){
 		try {
 		File inputFile = new File(filename);
@@ -64,7 +52,6 @@ public class AnimalRescueCenter02 {
 		}catch(FileNotFoundException e){
 			System.out.println("Error: Unable to read from this file.");
 		}
-		
 		
 	}
 	
@@ -181,7 +168,11 @@ class Animal{
 	 * Prints an animal analysis to the console
 	 */
 	public void displayAnimalAnalysis() {
-		System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
+		//System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
+		System.out.println("Name: " + name);
+		System.out.println("Species: " + species);
+		System.out.println("Weight: " + weight);
+		System.out.println("Daily Food Amount: " + dailyFoodAmount);
 		System.out.println("weeklyFood: " + calculateWeeklyFood());
 		System.out.println("weightCategory: " + determineWeightCategory()+"\n");
 		
@@ -205,7 +196,7 @@ class RescueCenter{
 	}
 	
 	/**
-	 * Retrieves the animal resuce's name
+	 * Retrieves the animal rescue's name
 	 * @return The name of the animal rescue
 	 */
 	public String getRescueName() {
@@ -230,16 +221,22 @@ class RescueCenter{
 			animalCount++;
 			}
 		else
-			System.out.print("This animal center is full");
+			System.out.println("This animal center is full, " + animals.length + "/" + animals.length + " spots have been filled\n");
 	}
 	
 	/**
-	 * Prints an analysis of all the animals in the rescue center
+	 * Prints resulting data of all the animals in the rescue center
 	 */
 	public void displayAnimalResults() {
+		System.out.println("==========" + getRescueName() + "==========");
+		System.out.println("Rescue Name: " + getRescueName());
+		System.out.println("Maximum Number of Animals: " + animals.length);
+		System.out.println("Current Number of Animals: " + animalCount + "\n");
 		for (int index = 0; index < animalCount; index++) {
 			animals[index].displayAnimalAnalysis();
+			System.out.println("----------------------------------------");
 		}
+
 	}
 	
 	/**
@@ -289,7 +286,7 @@ class RescueCenter{
 			File outputFile = new File(fileName);
 			PrintWriter writer = new PrintWriter(outputFile);
 			String absoluteFilePath = outputFile.getAbsolutePath();
-			System.out.println(absoluteFilePath);
+			System.out.println("File Path: " + absoluteFilePath + "\n");
 			for (int index = 0; index < animalCount; index++)
 				{
 					writer.print(animals[index].getName() + " ");
