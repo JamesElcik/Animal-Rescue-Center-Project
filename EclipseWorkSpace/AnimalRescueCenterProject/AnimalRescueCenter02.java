@@ -10,6 +10,10 @@ public class AnimalRescueCenter02 {
 		
 		displayProgramSummary();
 		
+		Animal animal1 = new Animal("Jamie", "Dog", 50, 4);
+		
+		animal1.displayAnimalAnalysis();
+		
 		
 	}
 //	public void rescueSetUp(String filename, RescueCenter rescue){
@@ -33,7 +37,6 @@ public class AnimalRescueCenter02 {
 		System.out.println("Writes rescue information and analysis to a file");
 	}
 	
-	
 
 }
 
@@ -44,24 +47,27 @@ class Animal{
 	private double dailyFoodAmount;
 	
 	public Animal(String name, String species, double weight, double dailyFoodAmount) {
-		
+		this.name = name;
+		this.species = species;
+		this.weight = weight;
+		this.dailyFoodAmount = dailyFoodAmount;
 	}
 	
 	public String getName() {
 		return name;
 	}
 	
-//	public double getDailyFoodAmount() {
-//		return dailyFoodAmount;
-//	}
-//	
-//	public double getWeight() {
-//		return weight;
-//	}
-//	
-//	public String getSpecies() {
-//		return species;
-//	}
+	public double getDailyFoodAmount() {
+		return dailyFoodAmount;
+	}
+	
+	public double getWeight() {
+		return weight;
+	}
+	
+	public String getSpecies() {
+		return species;
+	}
 //	
 //	public double calculateWeeklyFood() {
 //		
@@ -71,9 +77,10 @@ class Animal{
 //		
 //	}
 //	
-//	public void displayAnimalAnalysis() {
-//		
-//	}
+	public void displayAnimalAnalysis() {
+		System.out.print(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
+		// 
+	}
 //	
 //	
 //	
