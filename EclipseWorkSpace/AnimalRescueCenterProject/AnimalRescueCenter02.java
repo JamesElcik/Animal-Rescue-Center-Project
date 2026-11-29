@@ -28,6 +28,10 @@ public class AnimalRescueCenter02 {
 		
 		System.out.println("Average Daily Food: " + center1.calculateAverageDailyFood());
 		
+		center1.displayAnimalsAtOrAboveAverageDailyFood(center1.calculateAverageDailyFood());
+		
+		
+		
 	}
 //	public void rescueSetUp(String filename, RescueCenter rescue){
 //			
@@ -163,10 +167,15 @@ class RescueCenter{
 		return averageDailyFood;
 	}
 	
-//	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
-//		
-//	}
-//	
+	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
+		int index = 0;
+		for (index = 0; index < animalCount; index++) {
+			if (animals[index].getDailyFoodAmount() >= average) {
+				System.out.println("Animals At Or Above Average Daily Food: " + animals[index].getName() + " " + animals[index].getDailyFoodAmount());
+			}
+		}
+	}
+	
 //	public void writeAnimalsToFile(String fileName){
 //		
 //	}
