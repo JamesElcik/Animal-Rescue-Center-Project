@@ -21,8 +21,8 @@ public class AnimalRescueCenter02 {
 		center1.addAnimal(animal1);
 		center1.addAnimal(animal2);
 		center1.addAnimal(animal2);
-		System.out.print("Rescue Name: "+center1.getRescueName() + "Animal Count: " + center1.getAnimalCount());
-		//System.out.print(center);
+		System.out.println("Rescue Name: "+center1.getRescueName() + "Animal Count: " + center1.getAnimalCount());
+		System.out.println("Total Weekly Food: " +center1.calculateTotalWeeklyFood());
 		
 		
 	}
@@ -141,11 +141,15 @@ class RescueCenter{
 	public void displayAnimalResults() {
 		
 	}
-//	
-//	public double calculateTotalWeeklyFood() {
-//		
-//	}
-//	
+	
+	public double calculateTotalWeeklyFood() {
+		double totalWeeklyFood = 0;
+		for (int index = 0; index < animalCount; index++) {
+			totalWeeklyFood += animals[index].calculateWeeklyFood();
+		}
+		return totalWeeklyFood;
+	}
+	
 //	public double calculateTotalAverageDailyFood() {
 //		
 //	}
