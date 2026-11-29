@@ -3,6 +3,12 @@
  * Class: CS1050
  * Description: Animal Rescue Center Project, Iteration 02
  */
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 public class AnimalRescueCenter02 {
 
 	public static void main(String[] args) {
@@ -30,7 +36,7 @@ public class AnimalRescueCenter02 {
 		
 		center1.displayAnimalsAtOrAboveAverageDailyFood(center1.calculateAverageDailyFood());
 		
-		
+		center1.writeAnimalsToFile("animaltestfile.txt");
 		
 	}
 //	public void rescueSetUp(String filename, RescueCenter rescue){
@@ -176,9 +182,26 @@ class RescueCenter{
 		}
 	}
 	
-//	public void writeAnimalsToFile(String fileName){
-//		
-//	}
+	public void writeAnimalsToFile(String fileName){
+		try
+		{
+			File outputFile = new File(fileName);
+			PrintWriter writer = new PrintWriter(outputFile);
+			String absoluteFilePath = outputFile.getAbsolutePath();
+			System.out.println(absoluteFilePath);
+			for (int index = 0; index < animalCount; index++)
+				{
+					writer.print(animals[index].getName() + " ");
+					writer.print(animals[index].getWeight() + " ");
+					writer.println(animals[index].getDailyFoodAmount());
+				}
+
+			writer.close();
+		} catch (FileNotFoundException e)
+		{
+			System.out.println("Error: Unable to create or write to file.");
+		}
+	}
 	
 }
 
