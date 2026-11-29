@@ -11,8 +11,11 @@ public class AnimalRescueCenter02 {
 		displayProgramSummary();
 		
 		Animal animal1 = new Animal("Jamie", "Dog", 50, 4);
+		Animal animal2 = new Animal("Carl", "Cat", 15, 2);
+		
 		
 		animal1.displayAnimalAnalysis();
+		animal2.displayAnimalAnalysis();
 		
 		
 	}
@@ -34,7 +37,7 @@ public class AnimalRescueCenter02 {
 		System.out.println("Reads animal information from a text file");
 		System.out.println("Displays each animal's weight category and weekly food");
 		System.out.println("Calculates average daily and total weekly food");
-		System.out.println("Writes rescue information and analysis to a file");
+		System.out.println("Writes rescue information and analysis to a file\n");
 	}
 	
 
@@ -68,18 +71,36 @@ class Animal{
 	public String getSpecies() {
 		return species;
 	}
-//	
-//	public double calculateWeeklyFood() {
-//		
-//	}
-//	
-//	public String determineWeightCategory() {
-//		
-//	}
-//	
+	
+	public double calculateWeeklyFood() {
+		double weeklyFoodAmount = dailyFoodAmount * 7;
+		return weeklyFoodAmount;
+	}
+	
+	public String determineWeightCategory() {
+		String weightCategory;
+		if (weight < 20)
+		{
+			weightCategory = "SMALL";
+
+		} else if (weight >= 20 && weight < 50)
+		{
+			weightCategory = "MEDIUM";
+		} else if (weight >= 50 && weight < 100)
+		{
+			weightCategory = "LARGE";
+		} else
+		{
+			weightCategory = "EXTRA LARGE";
+		}
+		return weightCategory;
+	}
+	
 	public void displayAnimalAnalysis() {
-		System.out.print(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
-		// 
+		System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
+		System.out.println("weeklyFood: " + calculateWeeklyFood());
+		System.out.println("weightCategory: " + determineWeightCategory()+"\n");
+		
 	}
 //	
 //	
