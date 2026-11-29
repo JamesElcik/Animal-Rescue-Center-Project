@@ -38,11 +38,36 @@ public class AnimalRescueCenter02 {
 		
 		center1.writeAnimalsToFile("animaltestfile.txt");
 		
+		RescueCenter center2 = new RescueCenter("Amazing Animals", 3);
+		
+		rescueSetUp("rescuetest.txt", center2);
+		
+		center2.displayAnimalResults();
+		
 	}
-//	public void rescueSetUp(String filename, RescueCenter rescue){
-//			
-//	}
-//	
+	public static void rescueSetUp(String filename, RescueCenter rescue){
+		try {
+		File inputFile = new File(filename);
+		Scanner readFile = new Scanner(inputFile);
+		
+		while (readFile.hasNext())
+		{
+			String name = readFile.next();
+			String species = readFile.next();
+			double weight = readFile.nextDouble();
+			double food = readFile.nextDouble();
+			Animal animal = new Animal(name, species, weight, food);
+			rescue.addAnimal(animal);
+		}
+		
+	readFile.close();
+		}catch(FileNotFoundException e){
+			System.out.println("Error: Unable to read from this file.");
+		}
+		
+		
+	}
+	
 //	public void runAnalysis(RescueCenter rescue) {
 //		
 //	}
