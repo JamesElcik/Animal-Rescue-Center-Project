@@ -94,6 +94,13 @@ class Animal{
 	private double weight;
 	private double dailyFoodAmount;
 	
+	/**
+	 * Displays an overview of the program to the output console
+	 * @param name First name of the animal
+	 * @param species The species of the animal
+	 * @param weight The weight of the animal in lb's
+	 * @param dailyFoodAmount The daily amount of food given the animal eats in cups
+	 */
 	public Animal(String name, String species, double weight, double dailyFoodAmount) {
 		this.name = name;
 		this.species = species;
@@ -101,27 +108,55 @@ class Animal{
 		this.dailyFoodAmount = dailyFoodAmount;
 	}
 	
+	/**
+	 * Retrieves the animals name
+	 * @return The animals first name
+	 */
 	public String getName() {
 		return name;
 	}
 	
+	/**
+	 * Retrieves the animal's daily food amount
+	 * @return The amount of daily food the animal eats in cups
+	 */
 	public double getDailyFoodAmount() {
 		return dailyFoodAmount;
 	}
 	
+	
+	/**
+	 * Retrieves the animal's weight
+	 * @return The animal's weight in lb's
+	 */
 	public double getWeight() {
 		return weight;
 	}
 	
+	
+	/**
+	 * Returns the animal's species name
+	 * @return The animal's species
+	 */
 	public String getSpecies() {
 		return species;
 	}
 	
+	
+	/**
+	 * Calculates the weekly amount of food the animal needs
+	 * @return The amount of food the animal needs in a week in cups
+	 */
 	public double calculateWeeklyFood() {
 		double weeklyFoodAmount = dailyFoodAmount * 7;
 		return weeklyFoodAmount;
 	}
 	
+	
+	/**
+	 * Determines the weight category of the animal depending on its weight
+	 * @return The weight category of the animal
+	 */
 	public String determineWeightCategory() {
 		String weightCategory;
 		if (weight < 20)
@@ -141,6 +176,10 @@ class Animal{
 		return weightCategory;
 	}
 	
+	
+	/**
+	 * Prints an animal analysis to the console
+	 */
 	public void displayAnimalAnalysis() {
 		System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
 		System.out.println("weeklyFood: " + calculateWeeklyFood());
@@ -154,19 +193,37 @@ class RescueCenter{
 	private Animal[] animals;
 	private int animalCount;
 	
+	
+	/**
+	 * Constructs a new rescue center
+	 * @param rescueName The name of the animal rescue
+	 * @param maxAnimals The maximum number of animals for the animal rescue center
+	 */
 	public RescueCenter(String rescueName, int maxAnimals) {
 		this.rescueName = rescueName;
 		animals = new Animal[maxAnimals];
 	}
 	
+	/**
+	 * Retrieves the animal resuce's name
+	 * @return The name of the animal rescue
+	 */
 	public String getRescueName() {
 		return rescueName;
 	}
 	
+	/**
+	 * Retrieves the amount of animals currently in the rescue center
+	 * @return The number of animals in the rescue center
+	 */
 	public int getAnimalCount() {
 		return animalCount;
 	}
 	
+	/**
+	 * Adds an animal to the rescue center
+	 * @param animal The animal object being added to the rescue center
+	 */
 	public void addAnimal(Animal animal) {
 		if (animalCount < animals.length) {
 			animals[animalCount] = animal;
@@ -176,12 +233,19 @@ class RescueCenter{
 			System.out.print("This animal center is full");
 	}
 	
+	/**
+	 * Prints an analysis of all the animals in the rescue center
+	 */
 	public void displayAnimalResults() {
 		for (int index = 0; index < animalCount; index++) {
 			animals[index].displayAnimalAnalysis();
 		}
 	}
 	
+	/**
+	 * Calculates the total weekly food for the animal center
+	 * @return The total weekly food value in cups
+	 */
 	public double calculateTotalWeeklyFood() {
 		double totalWeeklyFood = 0;
 		for (int index = 0; index < animalCount; index++) {
@@ -190,6 +254,10 @@ class RescueCenter{
 		return totalWeeklyFood;
 	}
 	
+	/**
+	 * Calculates the average daily food for the rescue center
+	 * @return The average daily food value in cups
+	 */
 	public double calculateAverageDailyFood() {
 		double averageDailyFood = 0;
 		for (int index = 0; index < animalCount; index++) {
@@ -198,6 +266,10 @@ class RescueCenter{
 		return averageDailyFood;
 	}
 	
+	/**
+	 * Prints all animals in the center at or above the average daily food amount
+	 * @param average The average daily food of the rescue center animals
+	 */
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
 		int index = 0;
 		for (index = 0; index < animalCount; index++) {
@@ -207,6 +279,10 @@ class RescueCenter{
 		}
 	}
 	
+	/**
+	 * Writes animal data to a file
+	 * @param fileName The name of the file
+	 */
 	public void writeAnimalsToFile(String fileName){
 		try
 		{
@@ -217,6 +293,7 @@ class RescueCenter{
 			for (int index = 0; index < animalCount; index++)
 				{
 					writer.print(animals[index].getName() + " ");
+					writer.print(animals[index].getSpecies()+ " ");
 					writer.print(animals[index].getWeight() + " ");
 					writer.println(animals[index].getDailyFoodAmount());
 				}
