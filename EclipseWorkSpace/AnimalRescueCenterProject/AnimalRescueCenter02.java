@@ -13,9 +13,16 @@ public class AnimalRescueCenter02 {
 		Animal animal1 = new Animal("Jamie", "Dog", 50, 4);
 		Animal animal2 = new Animal("Carl", "Cat", 15, 2);
 		
-		
 		animal1.displayAnimalAnalysis();
 		animal2.displayAnimalAnalysis();
+		
+		RescueCenter center1 = new RescueCenter("Good Animals", 2);
+		
+		center1.addAnimal(animal1);
+		center1.addAnimal(animal2);
+		center1.addAnimal(animal2);
+		System.out.print("Rescue Name: "+center1.getRescueName() + "Animal Count: " + center1.getAnimalCount());
+		//System.out.print(center);
 		
 		
 	}
@@ -102,35 +109,38 @@ class Animal{
 		System.out.println("weightCategory: " + determineWeightCategory()+"\n");
 		
 	}
-//	
-//	
-//	
-//}
-//
-//class RescueCenter{
-//	private String rescueName;
-//	private Animal[] animals;
-//	private int animalCount;
-//	
-//	public RescueCenter(String rescueName, int maxAnimals) {
-//		
-//	}
-//	
-//	public String getRescueName() {
-//		return rescueName;
-//	}
-//	
-//	public int getAnimalCount() {
-//		return animalCount;
-//	}
-//	
-//	public void addAnimal(Animal animal) {
-//		
-//	}
-//	
-//	public void displayAnimalResults() {
-//		
-//	}
+}
+
+class RescueCenter{
+	private String rescueName;
+	private Animal[] animals;
+	private int animalCount;
+	
+	public RescueCenter(String rescueName, int maxAnimals) {
+		this.rescueName = rescueName;
+		animals = new Animal[maxAnimals];
+	}
+	
+	public String getRescueName() {
+		return rescueName;
+	}
+	
+	public int getAnimalCount() {
+		return animalCount;
+	}
+	
+	public void addAnimal(Animal animal) {
+		if (animalCount < animals.length) {
+			animals[animalCount] = animal;
+			animalCount++;
+			}
+		else
+			System.out.print("This animal center is full");
+	}
+	
+	public void displayAnimalResults() {
+		
+	}
 //	
 //	public double calculateTotalWeeklyFood() {
 //		
