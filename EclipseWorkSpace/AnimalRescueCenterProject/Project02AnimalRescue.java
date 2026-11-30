@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 
 /*
- * Name: [Your Name]
+ * Name: [James Eclik]
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
@@ -71,6 +71,7 @@ public class Project02AnimalRescue
 	}
 
 	// ================= ANALYSIS =================
+	
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
 		rescue.displayAnimalResults();
@@ -104,6 +105,9 @@ public class Project02AnimalRescue
 //================= ANIMAL CLASS =================
 //After independently implementing and testing the Animal class,
 //add your completed Animal class below.
+/**
+ * This class represents an animal that holds and stores its own details, calculates its weekly food needs, and determines its own weight category
+ */
 class Animal{
 	private String name;
 	private String species;
@@ -211,6 +215,10 @@ class Animal{
 //================= RESCUE CENTER CLASS =================
 //After independently implementing and testing each RescueCenter
 //method, add your completed RescueCenter class below.
+/**
+ * This class represents a rescue center that holds its own name, amount of animals being stored, and which animals are currently occupying space within it.
+ * It has the capacity to add animals to it, calculate the total animal food needs and average daily food needed.
+ */
 class RescueCenter{
 	private String rescueName;
 	private Animal[] animals;

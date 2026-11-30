@@ -1,7 +1,7 @@
 ==========Happy Tails Rescue Summary ==========
 Rescue Name: Happy Tails Rescue
 Maximum Number of Animals: 5
-Current Number of Animals: 4
+Current Number of Animals: 5
 
 Name: Jamie
 Species: Dog
@@ -18,23 +18,32 @@ Daily food amount: 2.00 cups
 Weekly food amount: 14.00 cups
 ----------------------------------------
 Name: Sam
-Species: bird
+Species: Bird
 Weight: 2.00 lbs
 Weight Category: SMALL
 Daily food amount: 0.50 cups
 Weekly food amount: 3.50 cups
 ----------------------------------------
 Name: Dale
-Species: Horse
-Weight: 1000.00 lbs
-Weight Category: EXTRA LARGE
-Daily food amount: 10.00 cups
-Weekly food amount: 70.00 cups
+Species: Pony
+Weight: 35.00 lbs
+Weight Category: MEDIUM
+Daily food amount: 5.00 cups
+Weekly food amount: 35.00 cups
+----------------------------------------
+Name: Charles
+Species: Dog
+Weight: 22.00 lbs
+Weight Category: MEDIUM
+Daily food amount: 3.00 cups
+Weekly food amount: 21.00 cups
 ----------------------------------------
 ==========Happy Tails Rescue Food Analysis ==========
-Total number of animals: 4
-Total weekly food required: 115.50 cups
-Average daily food amount: 4.13 cups
+Total number of animals: 5
+Total weekly food required: 101.50 cups
+Average daily food amount: 2.90 cups
 Animals at or above the average daily food amount: 
-Dale: 10.00 cups
+Jamie: 4.00 cups
+Dale: 5.00 cups
+Charles: 3.00 cups
 ========================================
