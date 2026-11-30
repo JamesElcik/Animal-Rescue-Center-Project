@@ -4,7 +4,7 @@ import java.io.PrintWriter;
 import java.util.Scanner;
 
 /*
- * Name: [James Eclik]
+ * Name: James Elcik
  * Class: CS1050
  * Description: Animal Rescue Center Analysis - Iteration 02
  */
@@ -56,8 +56,6 @@ public class Project02AnimalRescue
 
 		while (fileScanner.hasNext())
 		{
-			// Add code to read the values from the file
-			// Implement using lecture and Dealership Example
 			String name = fileScanner.next();
 			String species = fileScanner.next();
 			double weight = fileScanner.nextDouble();
@@ -103,8 +101,6 @@ public class Project02AnimalRescue
 }
 
 //================= ANIMAL CLASS =================
-//After independently implementing and testing the Animal class,
-//add your completed Animal class below.
 /**
  * This class represents an animal that holds and stores its own details, calculates its weekly food needs, and determines its own weight category
  */
@@ -115,7 +111,7 @@ class Animal{
 	private double dailyFoodAmount;
 	
 	/**
-	 * Displays an overview of the program to the output console
+	 * Constructs an animal object with its details
 	 * @param name First name of the animal
 	 * @param species The species of the animal
 	 * @param weight The weight of the animal in lb's
@@ -204,17 +200,15 @@ class Animal{
 		//System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
 		System.out.println("Name: " + name);
 		System.out.println("Species: " + species);
-		System.out.println("Weight: " + weight);
-		System.out.println("Daily Food Amount: " + dailyFoodAmount);
-		System.out.println("weeklyFood: " + calculateWeeklyFood());
-		System.out.println("weightCategory: " + determineWeightCategory()+"\n");
+		System.out.printf("Weight: %.2f lbs%n", weight);
+		System.out.printf("Daily Food Amount: %.2f cups%n", dailyFoodAmount);
+		System.out.printf("Weekly Food: %.2f cups%n", calculateWeeklyFood());
+		System.out.println("Weight Category: " + determineWeightCategory()+"\n");
 		
 	}
 }
 
 //================= RESCUE CENTER CLASS =================
-//After independently implementing and testing each RescueCenter
-//method, add your completed RescueCenter class below.
 /**
  * This class represents a rescue center that holds its own name, amount of animals being stored, and which animals are currently occupying space within it.
  * It has the capacity to add animals to it, calculate the total animal food needs and average daily food needed.
@@ -261,8 +255,9 @@ class RescueCenter{
 			animalCount++;
 			}
 		else
-			System.out.println("This animal center is full, " + animals.length + "/" + animals.length + " spots have been filled\n");
+			System.out.println("This animal center is full, " + animals.length + "/" + animals.length + " spots have been filled, can't add " + animal.getName());
 	}
+	
 	
 	/**
 	 * Prints resulting data of all the animals in the rescue center
@@ -312,7 +307,8 @@ class RescueCenter{
 		System.out.println("Animals At Or Above Average Daily Food: ");
 		for (index = 0; index < animalCount; index++) {
 			if (animals[index].getDailyFoodAmount() >= average) {
-				System.out.println(animals[index].getName() + " " + animals[index].getDailyFoodAmount());
+				System.out.print(animals[index].getName() + ": ");
+				System.out.printf("%.2f cups%n",animals[index].getDailyFoodAmount());
 			}
 		}
 	}
