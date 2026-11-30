@@ -83,7 +83,7 @@ public class Project02AnimalRescue
 		System.out.printf("Average daily food amount: %.2f cups%n", average);
 		rescue.displayAnimalsAtOrAboveAverageDailyFood(average);
 		System.out.println("========================================");
-
+		
 		String outputFileName = rescue.getRescueName().replace(" ", "") + ".txt";
 		rescue.writeAnimalsToFile(outputFileName);
 	}
@@ -301,9 +301,10 @@ class RescueCenter{
 	 */
 	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
 		int index = 0;
+		System.out.println("Animals At Or Above Average Daily Food: ");
 		for (index = 0; index < animalCount; index++) {
 			if (animals[index].getDailyFoodAmount() >= average) {
-				System.out.println("Animals At Or Above Average Daily Food: " + animals[index].getName() + " " + animals[index].getDailyFoodAmount());
+				System.out.println(animals[index].getName() + " " + animals[index].getDailyFoodAmount());
 			}
 		}
 	}
@@ -311,27 +312,43 @@ class RescueCenter{
 	/**
 	 * Writes animal data to a file
 	 * @param fileName The name of the file
+	 * @throws FileNotFoundException
 	 */
-	public void writeAnimalsToFile(String fileName){
-		try
+	public void writeAnimalsToFile(String fileName) throws FileNotFoundException
 		{
 			File outputFile = new File(fileName);
 			PrintWriter writer = new PrintWriter(outputFile);
 			String absoluteFilePath = outputFile.getAbsolutePath();
-			System.out.println("File Path: " + absoluteFilePath + "\n");
+			System.out.println("Results Written to file: " + absoluteFilePath + "\n");
+			writer.println("==========" + getRescueName() + " Summary ==========");
+			writer.println("Rescue Name: " + getRescueName());
+			writer.println("Maximum Number of Animals: " + animals.length);
+			writer.println("Current Number of Animals: " + animalCount + "\n");
 			for (int index = 0; index < animalCount; index++)
 				{
-					writer.print(animals[index].getName() + " ");
-					writer.print(animals[index].getSpecies()+ " ");
-					writer.print(animals[index].getWeight() + " ");
-					writer.println(animals[index].getDailyFoodAmount());
+					writer.println("Name: " + animals[index].getName());
+					writer.println("Species: " + animals[index].getSpecies());
+					writer.printf("Weight: %.2f lbs%n", animals[index].getWeight());
+					writer.println("Weight Category: " + animals[index].determineWeightCategory());
+					writer.printf("Daily food amount: %.2f cups%n", animals[index].getDailyFoodAmount());
+					writer.printf("Weekly food amount: %.2f cups%n", animals[index].calculateWeeklyFood());
+					writer.println("----------------------------------------");
 				}
-
+			writer.println("==========" + getRescueName() + " Food Analysis ==========");
+			writer.println("Total number of animals: " + animalCount);
+			writer.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
+			writer.printf("Average daily food amount: %.2f cups%n", calculateAverageDailyFood());
+			writer.println("Animals at or above the average daily food amount: ");
+			int index = 0;
+			for (index = 0; index < animalCount; index++) {
+				if (animals[index].getDailyFoodAmount() >= calculateAverageDailyFood()) {
+					writer.print(animals[index].getName() + ": ");
+					writer.printf("%.2f cups%n",animals[index].getDailyFoodAmount());
+				}
+			}
+			writer.println("========================================");
 			writer.close();
-		} catch (FileNotFoundException e)
-		{
-			System.out.println("Error: Unable to create or write to file.");
-		}
-	}
+		} 
+	
 	
 }

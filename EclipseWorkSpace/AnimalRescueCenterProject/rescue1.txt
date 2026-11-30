@@ -1,3 +1,4 @@
 Jamie Dog 50.0 4.0
 Carl Cat 15.0 2.0
 Sam bird 2.0 0.5
+Dale Horse 1000.0 10.0
