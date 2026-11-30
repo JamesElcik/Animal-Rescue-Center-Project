@@ -1,8 +1,10 @@
 # Compiled class file
 *.class
-*.classpath
-*.project
-*.settings
+
+# Project files
+.classpath
+.project
+.settings/
 
 # Log file
 *.log

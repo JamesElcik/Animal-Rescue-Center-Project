@@ -49,6 +49,12 @@ public class Project02AnimalRescue
 	}
 
 	// ================= SETUP =================
+	/**
+	 * Reads from a file and, constructs animals from it, and adds them to a new rescue center
+	 * @param fileName The name of the file
+	 * @param rescue The rescue center object
+	 * @throws FileNotFoundException
+	 */
 	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
 	{
 		File inputFile = new File(fileName);
@@ -69,7 +75,11 @@ public class Project02AnimalRescue
 	}
 
 	// ================= ANALYSIS =================
-	
+	/**
+	 * Prints an animal rescue center analysis consisting of calculated and determined information regarding all animals in the center
+	 * @param rescue The rescue center object
+	 * @throws FileNotFoundException
+	 */
 	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException
 	{
 		rescue.displayAnimalResults();
@@ -88,6 +98,9 @@ public class Project02AnimalRescue
 	}
 
 	// ================= DISPLAY =================
+	/**
+	 * Prints to the console a summary of what's to be expected from the program
+	 */
 	public static void displayProgramSummary()
 	{
 		System.out.println("**************************************");
@@ -140,7 +153,6 @@ class Animal{
 		return dailyFoodAmount;
 	}
 	
-	
 	/**
 	 * Retrieves the animal's weight
 	 * @return The animal's weight in lb's
@@ -148,7 +160,6 @@ class Animal{
 	public double getWeight() {
 		return weight;
 	}
-	
 	
 	/**
 	 * Returns the animal's species name
@@ -158,7 +169,6 @@ class Animal{
 		return species;
 	}
 	
-	
 	/**
 	 * Calculates the weekly amount of food the animal needs
 	 * @return The amount of food the animal needs in a week in cups
@@ -167,7 +177,6 @@ class Animal{
 		double weeklyFoodAmount = dailyFoodAmount * 7;
 		return weeklyFoodAmount;
 	}
-	
 	
 	/**
 	 * Determines the weight category of the animal depending on its weight
@@ -192,18 +201,16 @@ class Animal{
 		return weightCategory;
 	}
 	
-	
 	/**
 	 * Prints an animal analysis to the console
 	 */
 	public void displayAnimalAnalysis() {
-		//System.out.println(getName() + " " + getSpecies() + " " + getWeight() + " " + getDailyFoodAmount());
 		System.out.println("Name: " + name);
 		System.out.println("Species: " + species);
 		System.out.printf("Weight: %.2f lbs%n", weight);
+		System.out.println("Weight Category: " + determineWeightCategory());
 		System.out.printf("Daily Food Amount: %.2f cups%n", dailyFoodAmount);
-		System.out.printf("Weekly Food: %.2f cups%n", calculateWeeklyFood());
-		System.out.println("Weight Category: " + determineWeightCategory()+"\n");
+		System.out.printf("Weekly Food: %.2f cups%n", calculateWeeklyFood(), "\n");
 		
 	}
 }
@@ -217,7 +224,6 @@ class RescueCenter{
 	private String rescueName;
 	private Animal[] animals;
 	private int animalCount;
-	
 	
 	/**
 	 * Constructs a new rescue center
@@ -257,7 +263,6 @@ class RescueCenter{
 		else
 			System.out.println("This animal center is full, " + animals.length + "/" + animals.length + " spots have been filled, can't add " + animal.getName());
 	}
-	
 	
 	/**
 	 * Prints resulting data of all the animals in the rescue center
@@ -338,7 +343,7 @@ class RescueCenter{
 					writer.printf("Weekly food amount: %.2f cups%n", animals[index].calculateWeeklyFood());
 					writer.println("----------------------------------------");
 				}
-			writer.println("==========" + getRescueName() + " Food Analysis ==========");
+			writer.println("\n==========" + getRescueName() + " Food Analysis ==========");
 			writer.println("Total number of animals: " + animalCount);
 			writer.printf("Total weekly food required: %.2f cups%n", calculateTotalWeeklyFood());
 			writer.printf("Average daily food amount: %.2f cups%n", calculateAverageDailyFood());
